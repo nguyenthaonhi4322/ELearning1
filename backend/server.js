@@ -1,9 +1,11 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { connectDB } = require('./config/db');
 const auth = require('./routes/auth');
 const courses = require('./routes/courses');
 const writing = require('./routes/writing');
+
 
 const app = express();
 
@@ -12,9 +14,7 @@ connectDB();
 
 // Middlewares
 app.use(express.json());
-app.use(cors({
-  origin: process.env.FRONTEND_URL || '*'  // chỉ định URL frontend
-}));
+app.use(cors());
 
 // Routes
 app.use('/api/auth', auth);

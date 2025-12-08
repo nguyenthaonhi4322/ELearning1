@@ -67,10 +67,16 @@ router.post('/login', async (req, res) => {
             { expiresIn: '1h' },
             (err, token) => {
                 if (err) throw err;
-                res.json({ 
-                    token, 
+
+                res.json({
+                    success: true,
+                    token,
                     message: 'Đăng nhập thành công!',
-                    username: user.username 
+                    user: {
+                        id: user.id,
+                        username: user.username,
+                        email: user.email
+                    }
                 });
             }
         );
@@ -80,5 +86,6 @@ router.post('/login', async (req, res) => {
         res.status(500).send('Lỗi Server.');
     }
 });
+
 
 module.exports = router;

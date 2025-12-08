@@ -23,7 +23,7 @@ function Header({ user, onLogout }) {
                     {user && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                             <span className="user-greeting">
-                                Xin chào, {user}!
+                            Xin chào, {user?.username}!
                             </span>
                             <button 
                                 onClick={handleLocalLogout} 

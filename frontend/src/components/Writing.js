@@ -35,16 +35,20 @@ function Writing() {
         }
 
         try {
-            const response = await fetch('http://localhost:5000/api/writing/save', {
+            const response = await fetch(
+                `${process.env.REACT_APP_API_URL}/writing/save`,
+            {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    username: user,
+                    userId: user.id,
+                    username: user.username,
                     promptId: selectedPrompt.id,
                     title: selectedPrompt.title,
                     content: userWriting,
                 }),
             });
+            
 
             const data = await response.json();
             if (data.success) {
@@ -81,13 +85,16 @@ function Writing() {
     const toggleVisibility = () => setIsVisible(window.pageYOffset > 300);
 
     useEffect(() => {
-        const storedUsername = localStorage.getItem('username');
-        const token = localStorage.getItem('token');
-        if (!token || !storedUsername) {
+        const storedUser = localStorage.getItem("user");
+        const token = localStorage.getItem("token");
+
+            if (!token || !storedUser) {
             navigate('/');
-            return;
+        return;
         }
-        setUser(storedUsername);
+
+            setUser(JSON.parse(storedUser));
+
         window.addEventListener('scroll', toggleVisibility);
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, [navigate]);

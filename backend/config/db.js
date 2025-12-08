@@ -8,7 +8,7 @@ const sequelize = new Sequelize(
   process.env.DB_PASSWORD,    // password
   {
     host: process.env.DB_HOST,    // host MySQL Railway
-    port: process.env.DB_PORT,    // ✔️ thêm port
+    port: process.env.DB_PORT,    // thêm port
     dialect: 'mysql',
     logging: false
   }
@@ -25,7 +25,7 @@ const connectDB = async () => {
         await sequelize.sync({ alter: true });
         console.log('Đồng bộ hóa Database thành công (User & Writing).');
     } catch (error) {
-        console.error('LỖI KẾT NỐI DATABASE:', error.message);
+      console.error('LỖI KẾT NỐI DATABASE:', error.original || error);
         process.exit(1);
     }
 };

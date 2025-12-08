@@ -24,7 +24,9 @@ function Login() {
 
         if (response.ok) {
             localStorage.setItem('token', data.token); 
+            localStorage.setItem('userId', data.user.id);
             localStorage.setItem('username', data.username); 
+            localStorage.setItem("user", JSON.stringify(data.user));
           
             navigate('/dashboard'); 
             
